@@ -188,3 +188,5 @@ every row round-trips correctly under the new key.
 ## License
 
 Licensed under the [Apache License 2.0](./LICENSE). Copyright © 2026 Aryan Raj.
+
+<!-- ci-test: this PR exists to exercise the CI/CD pipeline (backend tests, frontend build/test, docker build, docker-image publish). Safe to close/merge without functional impact. -->
