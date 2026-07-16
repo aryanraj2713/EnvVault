@@ -1,0 +1,7 @@
+@import 'tailwindcss';
+
+/* Explicit content sources for Tailwind's JIT scanner (Req 16.3: keep the
+   initial JS/CSS bundle small by only generating utility classes that are
+   actually referenced in the Admin_UI source). */
+@source '../index.html';
+@source './**/*.{svelte,ts}';

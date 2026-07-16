@@ -1,0 +1,46 @@
+# Docker Compose config for EnvVault (Req 13.2, 13.3, 13.5, 13.6, 13.7).
+#
+# Quick start:
+#   MASTER_KEY=$(python3 -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())") \
+#     docker compose up
+#
+# With no other configuration beyond MASTER_KEY, EnvVault runs against the
+# local embedded Turso database file, persisted in the `envvault_data`
+# named volume (Req 13.2, 13.5, 13.7). The Admin_UI/Backend_API is exposed
+# on host port 8080 (Req 13.6) - change the left side of the `ports`
+# mapping below if 8080 is already in use.
+services:
+  envvault:
+    build: .
+    ports:
+      # Host port 8080 -> container port 8000 (documented default; change
+      # the host-side port to suit your environment).
+      - "8080:8000"
+    environment:
+      # Required: base64-encoded 32-byte Fernet key used to encrypt/decrypt
+      # secret values. Source this from the host environment or a `.env`
+      # file - never hardcode a real key here.
+      MASTER_KEY: "${MASTER_KEY}"
+
+      # Optional: switch the backend to PostgreSQL instead of the local
+      # embedded Turso database file (Req 13.3). Leave commented out to
+      # use the default local embedded database.
+      # DATABASE_URL: "postgresql+psycopg://user:pass@postgres:5432/envvault"
+
+      # Optional: switch the backend to Turso Cloud instead of the local
+      # embedded Turso database file (Req 13.3).
+      # TURSO_DATABASE_URL: "libsql://your-db.turso.io"
+      # TURSO_AUTH_TOKEN: "..."
+
+      # Admin_Session/Admin_Token expiration window, in seconds. Shown
+      # explicitly here (24h default) for discoverability/overriding.
+      ADMIN_SESSION_TTL_SECONDS: "86400"
+    volumes:
+      # Persists the local embedded Turso database file at the path the
+      # Dockerfile configures via `TURSO_DB_PATH=/data/envvault.db`
+      # (Req 13.7).
+      - envvault_data:/data
+    restart: unless-stopped
+
+volumes:
+  envvault_data:

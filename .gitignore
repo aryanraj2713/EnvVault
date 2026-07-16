@@ -1,0 +1,43 @@
+# Root .gitignore — covers artifacts across the whole repo.
+# admin_ui/ and backend/ also have their own, more specific .gitignore files.
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Node / Admin_UI
+node_modules/
+admin_ui/dist/
+admin_ui/dist-ssr/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Python / backend
+__pycache__/
+*.py[cod]
+backend/.venv/
+.venv/
+*.egg-info/
+.pytest_cache/
+.hypothesis/
+*.db
+*.db-journal
+
+# Docker / data
+data/
+
+# Logs
+*.log
