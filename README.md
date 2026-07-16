@@ -1,6 +1,7 @@
 # EnvVault
 
 [![CI](https://github.com/aryanraj2713/EnvVault/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/aryanraj2713/EnvVault/actions/workflows/ci.yml)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](./LICENSE)
 
 EnvVault is a self-hosted environment/secret manager. It gives you a small
 Admin_UI and Admin_API for organizing Projects and Environments, storing
@@ -11,7 +12,9 @@ API_Token to fetch a Environment's variables at deploy/runtime.
 This document covers deploying EnvVault: required configuration, running
 it via Docker Compose or on a VPS, putting it behind HTTPS, switching
 databases, and rotating the Master_Key. For a more detailed, single-page
-self-hosting walkthrough, see [SELF-HOST.md](./SELF-HOST.md).
+self-hosting walkthrough, see [SELF-HOST.md](./SELF-HOST.md). For how the
+system is put together, see [ARCHITECTURE.md](./ARCHITECTURE.md). If
+you're contributing code (human or AI agent), see [AGENT.md](./AGENT.md).
 
 ## CI status
 
@@ -181,3 +184,7 @@ them as a small one-off script (or an internal admin task) that imports
 this as a maintenance window: run it against a backup first, and don't
 restart the container with the new `MASTER_KEY` until you've confirmed
 every row round-trips correctly under the new key.
+
+## License
+
+Licensed under the [Apache License 2.0](./LICENSE). Copyright © 2026 Aryan Raj.
